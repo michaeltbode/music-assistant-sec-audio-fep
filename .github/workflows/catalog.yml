@@ -1,0 +1,29 @@
+name: Community catalog validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog-stable-2-11:
+    name: Catalog checks — MA 2.11
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: sec_audio_fep
+      channel: "2.11"
+
+  catalog-nightly:
+    name: Catalog checks — nightly
+    uses: music-assistant/community-catalog/.github/workflows/check-provider.yml@main
+    with:
+      folder: sec_audio_fep
+      channel: nightly

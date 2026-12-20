@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 from typing import TYPE_CHECKING
 
+import aiohttp
 from music_assistant_models.enums import ContentType, PlaybackState, PlayerFeature, ProtocolRole
 
 from music_assistant.constants import PlaybackMethod
@@ -124,6 +125,3 @@ class SecureAudioPlayer(PlayerProtocol):
         self._attr_active_source = None
         self._attr_current_media = None
         self.update_state()
-
-
-import aiohttp

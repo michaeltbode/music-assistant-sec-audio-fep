@@ -59,6 +59,11 @@ class SecureAudioPlayer(PlayerProtocol):
         """Declare the exact formats above."""
         return True
 
+    async def on_detach(self) -> None:
+        """Stop target activity when Music Assistant detaches this protocol."""
+        await self._stop_target()
+        await super().on_detach()
+
     async def play(self) -> None:
         """Keep an already-running continuous stream playing."""
         if self._relay_task is None or self._relay_task.done():
@@ -68,10 +73,7 @@ class SecureAudioPlayer(PlayerProtocol):
 
     async def stop(self) -> None:
         """Stop the relay and clear the gateway target."""
-        await self._cancel_relay()
-        with contextlib.suppress(aiohttp.ClientError, asyncio.TimeoutError):
-            await self.provider.gateway_stop(self.target)
-        self._set_idle()
+        await self._stop_target()
 
     async def play_media(self, media: PlayerMedia) -> None:
         """Resolve and relay a Music Assistant continuous stream."""
@@ -92,10 +94,10 @@ class SecureAudioPlayer(PlayerProtocol):
             name=f"sec-audio-fep-{self.target}",
         )
 
-    async def shutdown(self) -> None:
-        """Stop this player during provider unload."""
+    async def _stop_target(self) -> None:
+        """Cancel the relay and best-effort stop the fixed gateway target."""
         await self._cancel_relay()
-        with contextlib.suppress(Exception):
+        with contextlib.suppress(aiohttp.ClientError, asyncio.TimeoutError):
             await self.provider.gateway_stop(self.target)
         self._set_idle()
 

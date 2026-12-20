@@ -1,0 +1,10 @@
+{
+  "type": "player",
+  "domain": "sec_audio_fep",
+  "name": "Secure Audio FE-P",
+  "description": "Streams Music Assistant audio to fixed player targets through a mutually authenticated HTTPS gateway.",
+  "codeowners": ["@michaeltbode"],
+  "requirements": [],
+  "documentation": "https://github.com/michaeltbode/music-assistant-sec-audio-fep",
+  "multi_instance": false
+}

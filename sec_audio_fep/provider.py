@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
-import contextlib
 import re
 import ssl
 from typing import cast
@@ -118,10 +116,7 @@ class SecureAudioProvider(PlayerProvider):
             )
 
     async def unload(self, is_removed: bool = False) -> None:
-        """Stop active relays and close the shared HTTP client."""
-        for protocol in tuple(self.protocols):
-            if isinstance(protocol, SecureAudioPlayer):
-                await protocol.shutdown()
+        """Close provider-wide resources after protocols have been detached."""
         if hasattr(self, "session"):
             await self.session.close()
 

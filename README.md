@@ -2,6 +2,23 @@
 
 A Music Assistant player provider that relays continuous audio to a separately deployed, mutually authenticated HTTPS audio gateway.
 
+## What is the FE-P Gateway?
+
+The FE-P Gateway is a separately deployed, local audio service that allows Music Assistant to send audio to compatible Reolink FE-P camera speakers.
+
+The gateway acts as a controlled bridge between Music Assistant and the camera network. This is particularly useful in installations where cameras are isolated on a separate VLAN and direct access from Music Assistant is intentionally restricted.
+
+Music Assistant connects to the gateway over HTTPS using mutual TLS (mTLS). The gateway authenticates the client and handles audio delivery to the configured camera speakers.
+
+The architecture is designed to provide:
+
+- **Local audio delivery:** No cloud service is required for the gateway connection.
+- **Network isolation:** Music Assistant does not require direct access to the camera VLAN.
+- **Authenticated communication:** TLS server verification and client certificates are required.
+- **Controlled speaker access:** Playback is restricted to explicitly configured targets.
+
+The gateway is a separate component and must be deployed and configured before this provider can deliver audio. This provider does not install or configure the gateway automatically.
+
 ## Security model
 
 - TLS server verification is mandatory.
